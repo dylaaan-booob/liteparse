@@ -1583,10 +1583,9 @@ pub(crate) fn page_math(chars: &[RawChar], rules: &[Rule], page_h: f32) -> Optio
 
 /// The spans to splice into the page text, and the char indices they
 /// replace.
-pub(crate) fn emitted(spans: &[MathSpan]) -> (Vec<&MathSpan>, HashSet<i32>) {
-    let keep: Vec<&MathSpan> = spans.iter().filter(|s| s.has_structure()).collect();
-    let consumed = keep.iter().flat_map(|s| s.chars.iter().copied()).collect();
-    (keep, consumed)
+// Modified by LitePage: preserve all native characters without TeX replacement.
+pub(crate) fn emitted(_spans: &[MathSpan]) -> (Vec<&MathSpan>, HashSet<i32>) {
+    (Vec::new(), HashSet::new())
 }
 
 #[cfg(test)]
